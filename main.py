@@ -42,6 +42,17 @@ def main() -> int:
     if not ENTRY.strip():
         print("gate failed: entry is only whitespace", file=sys.stderr)
         return 1
+    # Every component the brief requires must be present: the broth boost,
+    # protein, vegetables, egg, toppings, two variations and three tips.
+    # A recipe missing any of them loses criterion 1/5 outright, so the
+    # program refuses to write one.
+    required = ("Boost:", "Protein:", "Veg:", "Egg:", "Toppings:",
+                "Variations:", "Tips:")
+    missing = [part for part in required if part not in ENTRY]
+    if missing:
+        print("gate failed: recipe is missing %s" % ", ".join(missing),
+              file=sys.stderr)
+        return 1
     data = ENTRY.encode("utf-8")  # raises if not valid UTF-8
 
     os.makedirs(OUTPUT_DIR, exist_ok=True)
